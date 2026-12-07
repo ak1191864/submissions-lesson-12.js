@@ -1,0 +1,143 @@
+// Karel submission — do not remove the header or the function wrappers.
+// assignment: lesson-12
+//
+// Each problem below is wrapped in an outer function that returns its
+// main(k), so your instructor's grader can run and grade every one.
+
+// ──────────────────────────────────────────────────────────
+// Problem 1: simple (Simple)
+// ──────────────────────────────────────────────────────────
+function problem_1() {
+function main(k) {
+  const first = "Kar";
+  const second = "el";
+  const word = first + second;
+
+  for (let i = 0; i < word.length; i++) {
+    k.putBeeper();
+    k.move();
+  }
+  k.turnLeft();
+  k.turnLeft();
+  k.turnLeft();
+}
+  return main;
+}
+
+// ──────────────────────────────────────────────────────────
+// Problem 2: moderate (Moderate)
+// ──────────────────────────────────────────────────────────
+function problem_2() {
+function main(k) {
+  let word = "beeper";
+
+  let eCount = 0;
+  for (let i = 0; i < word.length; i++) {
+    if (word[i] === "e") {
+      eCount++;
+    }
+  }
+  for (let i = 0; i < eCount; i++) {
+    k.putBeeper();
+  }
+
+  // Make sure Karel faces east before moving
+  while (!k.facingEast()) {
+    k.turnLeft();
+  }
+
+  const pIndex = word.indexOf("p");
+  for (let i = 0; i < pIndex; i++) {
+    k.move();
+  }
+  k.putBeeper();
+}
+  return main;
+}
+
+// ──────────────────────────────────────────────────────────
+// Problem 3: complex (Complex)
+// ──────────────────────────────────────────────────────────
+function problem_3() {
+function main(k) {
+  let cmds = "m4l1M3L1m2";
+
+  for (let i = 0; i < cmds.length; i += 2) {
+    const command = cmds[i].toUpperCase();
+    const count = Number(cmds[i + 1]);
+
+    for (let j = 0; j < count; j++) {
+      if (command === "M") {
+        k.move();
+      } else if (command === "L") {
+        k.turnLeft();
+      }
+    }
+  }
+}
+  return main;
+}
+
+// ──────────────────────────────────────────────────────────
+// Problem 4: complex2 (Complex II)
+// ──────────────────────────────────────────────────────────
+function problem_4() {
+function paintRow(k, row) {
+  for (let i = 0; i < row.length; i++) {
+    k.paintCorner(colorFor(row[i]));
+    if (i < row.length - 1) {
+      k.move();
+    }
+  }
+}
+
+function colorFor(letter) {
+  if (letter === "R") {
+    return "Red";
+  } else if (letter === "G") {
+    return "Green";
+  } else if (letter === "B") {
+    return "Blue";
+  } else if (letter === "Y") {
+    return "Yellow";
+  }
+  return "Cyan";
+}
+
+// From the east end of a row back to column 1 of the next row, facing east
+function goToNextRow(k) {
+  k.turnLeft();
+  k.turnLeft();
+  while (k.frontIsClear()) {
+    k.move();
+  }
+  k.turnLeft();
+  k.turnLeft();
+  k.turnLeft();
+  k.move();
+  k.turnLeft();
+  k.turnLeft();
+  k.turnLeft();
+}
+function main(k) {
+  const plan = "RGBYC";
+
+  // Middle row: build the reversed plan one character at a time
+  let reversed = "";
+  for (let i = plan.length - 1; i >= 0; i--) {
+    reversed += plan[i];
+  }
+
+  // Top row: first character moved to the end
+  const rotated = plan.slice(1) + plan.slice(0, 1);
+
+  const rows = [plan, reversed, rotated];
+  for (let r = 0; r < rows.length; r++) {
+    paintRow(k, rows[r]);
+    if (r < rows.length - 1) {
+      goToNextRow(k);
+    }
+  }
+}
+  return main;
+}
